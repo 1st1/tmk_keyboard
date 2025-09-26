@@ -31,6 +31,21 @@ const action_t actionmaps[][UNIMAP_ROWS][UNIMAP_COLS] PROGMEM = {
         LSFT,MPRV,MNXT,MPLY,V,   B,   N,   M,   COMM,DOT, SLSH,          RSFT,PGUP,
         AFNK,LALT,LGUI,          SPC,                     RGUI,RALT,AFNK,  HOME,PGDN,END
     ),
+    [2] = KMAP(  /* FN+Ctrl layer */
+        ESC, F1,  F2,  F3,  F4,  F5,  F6,  F7,  F8,  F9,  F10, F11, F12, BSPC,     INS,
+        TAB, Q,   W,   E,   R,   T,   Y,   U,   I,   O,   P,   LBRC,RBRC,BSLS,     DEL,
+        LCTL,A,   S,   D,   F,   G,   H,   J,   K,   L,   SCLN,QUOT,     ENT,
+        LSFT,Z,   X,   C,   V,   B,   N,   M,   COMM,DOT, SLSH,          RSFT,UP,
+        L4,LALT,LGUI,          SPC,                     RGUI,RALT,L4,  LEFT,DOWN,RGHT
+    ),
+    [3] = KMAP(  /* FN+Ctrl layer with FN down */
+        GRV, 1,   2,   3,   4,   5,   6,   7,   8,   9,   0,   MINS,EQL, BSPC,     PGUP,
+        TAB, Q,   W,   E,   R,   T,   Y,   U,   I,   O,   P,   LBRC,RBRC,BSLS,     PGDN,
+        TGL1,VOLD,VOLU,MUTE,F,   G,   H,   J,   K,   L,   SCLN,GRV,      ENT,
+        LSFT,MPRV,MNXT,MPLY,V,   B,   N,   M,   COMM,DOT, SLSH,          RSFT,PGUP,
+        L4,LALT,LGUI,          SPC,                     RGUI,RALT,L4,  HOME,PGDN,END
+    ),
+
 };
 
 // Function actions
