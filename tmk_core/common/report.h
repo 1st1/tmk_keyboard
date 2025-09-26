@@ -78,6 +78,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 /* Display Brightness Controls  https://www.usb.org/sites/default/files/hutrr41_0.pdf */
 #define BRIGHTNESS_INCREMENT    0x006F
 #define BRIGHTNESS_DECREMENT    0x0070
+/* Apple Fn key - AppleVendor Top Case usage page 0xFF01 */
+#define APPLE_FN_KEY            0x0003
 
 /*
  * Generic Desktop Page(0x01) - system power control
@@ -139,7 +141,7 @@ typedef union {
     uint8_t raw[KEYBOARD_REPORT_SIZE];
     struct {
         uint8_t mods;
-        uint8_t reserved;
+        uint8_t apple_fn;
         uint8_t keys[KEYBOARD_REPORT_KEYS];
     };
 #ifdef NKRO_ENABLE
@@ -196,7 +198,8 @@ typedef struct {
     (key == KC_WWW_REFRESH          ?  APPCONTROL_REFRESH : \
     (key == KC_WWW_FAVORITES        ?  APPCONTROL_BOOKMARKS : \
     (key == KC_BRIGHTNESS_INC       ?  BRIGHTNESS_INCREMENT : \
-    (key == KC_BRIGHTNESS_DEC       ?  BRIGHTNESS_DECREMENT : 0)))))))))))))))))))))))
+    (key == KC_BRIGHTNESS_DEC       ?  BRIGHTNESS_DECREMENT : \
+    (key == KC_APPLE_FN             ?  APPLE_FN_KEY : 0))))))))))))))))))))))))
 
 #ifdef __cplusplus
 }

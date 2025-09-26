@@ -19,11 +19,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define CONFIG_H
 
 
-#define VENDOR_ID       0xFEED
-#define PRODUCT_ID      0x660C
+#define VENDOR_ID       0x05AC
+#define PRODUCT_ID      0x0267
 #define DEVICE_VER      0x0100
-#define MANUFACTURER    TMK.
-#define PRODUCT         FC660C Alt Controller
+#define MANUFACTURER    Apple Inc.
+#define PRODUCT         Apple Keyboard
 #define DESCRIPTION     TMK. keyboard firmware for FC660C
 
 
@@ -33,7 +33,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 
 /* key combination for command */
-#define IS_COMMAND() (keyboard_report->mods == (MOD_BIT(KC_LSHIFT) | MOD_BIT(KC_RSHIFT))) 
+#define IS_COMMAND() (keyboard_report->mods == (MOD_BIT(KC_LSHIFT) | MOD_BIT(KC_RSHIFT)))
 
 
 /* period of tapping(ms) */

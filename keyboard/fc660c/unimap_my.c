@@ -1,12 +1,14 @@
 #include "action.h"
 #include "actionmap.h"
 #include "hook.h"
+#include "host.h"
 #include "fc660c.h"
 
 
 #define AC_L3       ACTION_LAYER_MOMENTARY(1)
 #define AC_L4       ACTION_LAYER_MOMENTARY(3)
 #define AC_TGL1     ACTION_LAYER_TOGGLE(2)
+#define AC_AFNK     ACTION_FUNCTION(0)
 
 // emulates FC660C default keymap
 #ifdef KEYMAP_SECTION_ENABLE
@@ -19,7 +21,7 @@ const action_t actionmaps[][UNIMAP_ROWS][UNIMAP_COLS] PROGMEM = {
         TAB, Q,   W,   E,   R,   T,   Y,   U,   I,   O,   P,   LBRC,RBRC,BSLS,     DEL,
         LCTL,A,   S,   D,   F,   G,   H,   J,   K,   L,   SCLN,QUOT,     ENT,
         LSFT,Z,   X,   C,   V,   B,   N,   M,   COMM,DOT, SLSH,          RSFT,UP,
-        L3,LALT,LGUI,          SPC,                     RGUI,RALT,L3,  LEFT,DOWN,RGHT
+        AFNK,LALT,LGUI,          SPC,                     RGUI,RALT,AFNK,  LEFT,DOWN,RGHT
     ),
     [1] = KMAP(  /* FN pressed down */
         GRV, F1,  F2,  F3,  F4,  F5,  F6,  F7,  F8,  F9,  F10, F11, F12, BSPC,     PGUP,
@@ -45,6 +47,27 @@ const action_t actionmaps[][UNIMAP_ROWS][UNIMAP_COLS] PROGMEM = {
 
 };
 
+// Function actions
+const action_t fn_actions[] PROGMEM = {
+    [0] = ACTION_FUNCTION(0),   // Apple Fn key
+};
+
+void action_function(keyrecord_t *record, uint8_t id, uint8_t opt)
+{
+    switch (id) {
+        case 0: // Apple Fn key
+            {
+                extern report_keyboard_t *keyboard_report;
+                if (record->event.pressed) {
+                    keyboard_report->apple_fn = 1;
+                } else {
+                    keyboard_report->apple_fn = 0;
+                }
+                host_keyboard_send(keyboard_report);
+            }
+            break;
+    }
+}
 
 void hook_layer_change(uint32_t layer_state)
 {
